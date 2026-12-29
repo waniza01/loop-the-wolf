@@ -1,0 +1,15 @@
+{
+  "name": "Wolf on the shore",
+  "hint": "A wolf slides too. Use the ice to gain distance.",
+  "map": [
+    "...........",
+    "....~~~~l..",
+    "T.B~~~~~~..",
+    "T...~~~~...",
+    "T..........",
+    "H..........",
+    "........w..",
+    ".....T....."
+  ],
+  "solution": "RRU*RRRR*URDLD"
+}

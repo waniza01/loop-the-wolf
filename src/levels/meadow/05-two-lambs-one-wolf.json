@@ -1,0 +1,15 @@
+{
+  "name": "Two lambs, one wolf",
+  "hint": "Deal with the wolf first, or save the lambs before it wakes.",
+  "map": [
+    "....T.T.T..",
+    "....T....H.",
+    "....T......",
+    "....TB..w..",
+    "....T......",
+    "...........",
+    "T...T..ll..",
+    "T...TT....T"
+  ],
+  "solution": "DD*DLLULUUL"
+}

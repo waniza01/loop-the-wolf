@@ -1,0 +1,16 @@
+{
+  "name": "Fading tracks",
+  "hint": "If a lamb loses the trail, walk through it again.",
+  "map": [
+    ".T....T....",
+    "...T.TT....",
+    "......T..B.",
+    "..........T",
+    "......l....",
+    "T....lT....",
+    "H.....T....",
+    "......T...."
+  ],
+  "snowfall": 60,
+  "solution": "RRUR*URRRRUU"
+}

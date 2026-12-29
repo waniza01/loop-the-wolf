@@ -1,0 +1,16 @@
+{
+  "name": "Snow is falling",
+  "hint": "New snow covers old footprints. Do not run too far ahead.",
+  "map": [
+    "........T..",
+    "T..H......T",
+    "...........",
+    "T..........",
+    "Tl....B....",
+    "...........",
+    ".......T...",
+    ".T........."
+  ],
+  "snowfall": 60,
+  "solution": "LLD*RRRRR"
+}

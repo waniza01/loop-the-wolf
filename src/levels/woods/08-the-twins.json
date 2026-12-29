@@ -1,0 +1,15 @@
+{
+  "name": "The twins",
+  "hint": "Two wolves and two lambs. Plan your road before you walk.",
+  "map": [
+    "T.TT..T....",
+    "...Tlw....T",
+    "........H..",
+    ".wl........",
+    "...T...T.T.",
+    "...T.B.....",
+    "...T.......",
+    "...T......."
+  ],
+  "solution": "L*RULD*DLUU*DDRDDLUULL*DR.DLU*RRDRRRD*"
+}

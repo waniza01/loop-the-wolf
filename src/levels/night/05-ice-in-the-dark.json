@@ -1,0 +1,16 @@
+{
+  "name": "Ice in the dark",
+  "hint": "Ice and falling snow together.",
+  "map": [
+    ".......T...",
+    ".........lw",
+    "T....H.....",
+    "T..~~~~~...",
+    "B.~~~~~~~..",
+    "T..~~~~~..T",
+    "...........",
+    "........T.."
+  ],
+  "snowfall": 70,
+  "solution": "RRRRDR.UL*RUR.LDDLLLL*LDLR*"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "The big slide",
+  "hint": "Everything you learned, on ice.",
+  "map": [
+    "........T...",
+    "............",
+    ".w..~.l.~l..",
+    "...~~~.~~~..",
+    "...~~~.~~~..",
+    "....~...~w..",
+    "...H.....T..",
+    "T....B......",
+    "...TTT......"
+  ],
+  "solution": "RU*RRULD*DDRRRU*RUUULLDL*"
+}

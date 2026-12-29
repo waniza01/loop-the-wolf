@@ -1,0 +1,15 @@
+{
+  "name": "Two wolves",
+  "hint": "One ring can hold two wolves, if you lead them in together.",
+  "map": [
+    "....T.....T",
+    "..H.T..l...",
+    "....T......",
+    "T..B..Tw...",
+    "...........",
+    "....T.w...T",
+    "....T......",
+    "T...T......"
+  ],
+  "solution": "DDR*URURULLD.DDLL"
+}

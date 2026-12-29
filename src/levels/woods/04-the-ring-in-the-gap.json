@@ -1,0 +1,19 @@
+{
+  "name": "The ring in the gap",
+  "hint": "Pull the wolf out of the gap, ring it again, then free the lamb.",
+  "map": [
+    "TT...T...TT",
+    "T.l..T...BT",
+    ".....T.....",
+    ".....w.....",
+    "...........",
+    ".....T.....",
+    ".H...T.....",
+    "TT...T...TT"
+  ],
+  "trails": [
+    [1,1,"RRDDLLUU"],
+    [5,3,"RDLU"]
+  ],
+  "solution": "U*RDRRR*ULRRDRUULUULDLDR....R..RU"
+}

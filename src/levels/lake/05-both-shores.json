@@ -1,0 +1,15 @@
+{
+  "name": "Both shores",
+  "hint": "One lamb on each side. Which one first?",
+  "map": [
+    ".T..T....T.",
+    "....T......",
+    "l....l.....",
+    "..~~~~~..H.",
+    "w~~~T~~~...",
+    ".~~~T~~~...",
+    "TB~~T~~....",
+    "....T..T..."
+  ],
+  "solution": "LUL*LLLLDDU*LDR.*"
+}

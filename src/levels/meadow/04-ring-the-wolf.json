@@ -1,0 +1,15 @@
+{
+  "name": "Ring the wolf",
+  "hint": "Trap the wolf in a ring, then bring the lamb home.",
+  "map": [
+    "T...TT....TT",
+    ".B..T.....lT",
+    "....T.......",
+    "H...........",
+    "....w.......",
+    "....T.......",
+    "T...T......T",
+    "TT..TT....TT"
+  ],
+  "solution": "RRRR.R*DLUR*RUULDLLLLDDDULLUUULL"
+}

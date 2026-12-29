@@ -1,0 +1,15 @@
+{
+  "name": "Two on the ice",
+  "hint": "Be on the right line before you step onto the ice.",
+  "map": [
+    "T....T.T..T",
+    "....l......",
+    "...........",
+    "H..~~~~....",
+    "T.~~~~~~...",
+    "...~~~~..l.",
+    "....B......",
+    "..T........"
+  ],
+  "solution": "UUR*RDDR*RRDDDLLLLL"
+}

@@ -1,0 +1,15 @@
+{
+  "name": "The long way round",
+  "hint": "Find a way between the trees and lead the lamb home.",
+  "map": [
+    ".T.T..T.T..",
+    "...T.......",
+    "l....BT....",
+    "......T...T",
+    "...T..T....",
+    "...T..T...T",
+    ".H.T..T....",
+    "...T..T...."
+  ],
+  "solution": "LUU*RRRRRL*"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "The ring that stays",
+  "hint": "A wolf in a ring keeps the snow down, so the ring never fades.",
+  "map": [
+    "T.....T....",
+    "...H..T....",
+    "......T...T",
+    "l....w..B..",
+    "......T....",
+    "T.....T...T",
+    "T.....T....",
+    "......T...."
+  ],
+  "snowfall": 70,
+  "solution": "DL*DRRRRDRURRUURD..DLR"
+}

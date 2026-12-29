@@ -1,0 +1,18 @@
+{
+  "name": "Already hunting",
+  "hint": "The wolf is already on a trail to a lamb. Use its own trail against it.",
+  "map": [
+    "TT..TT..TTT",
+    "w.........T",
+    "T..T..l....",
+    "T.........T",
+    "T....T....T",
+    ".B......l..",
+    ".....H..T..",
+    "TT.T...T.TT"
+  ],
+  "trails": [
+    [0,1,"RRRRRRRRRDDLLLLLLDDRRRRR"]
+  ],
+  "solution": "RU*RURD*ULLUUDL.*DDLLR*"
+}

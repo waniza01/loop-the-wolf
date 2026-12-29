@@ -1,0 +1,19 @@
+{
+  "name": "Two rings",
+  "hint": "Open the right ring and leave the other one closed.",
+  "map": [
+    ".......T...",
+    ".l..l..T...",
+    "...........",
+    "..w....T.B.",
+    ".......TT..",
+    ".......T...",
+    "H...T..T...",
+    ".......T.TT"
+  ],
+  "trails": [
+    [2,3,"RDLU"],
+    [4,1,"RRDDLLUU"]
+  ],
+  "solution": "*UUUR*RURRDRUL*ULLL*DRRRRRRRDR"
+}

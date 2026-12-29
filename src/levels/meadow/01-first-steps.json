@@ -1,0 +1,15 @@
+{
+  "name": "First steps",
+  "hint": "Walk through the lamb, then lead it to the red barn.",
+  "map": [
+    "TT..T....TT",
+    "T.......T.T",
+    "...T.....B.",
+    "....T......",
+    "..H....T...",
+    ".....T.....",
+    "T.l.....T..",
+    "TT...T...TT"
+  ],
+  "solution": "DDRRRRUUURRRUD*"
+}

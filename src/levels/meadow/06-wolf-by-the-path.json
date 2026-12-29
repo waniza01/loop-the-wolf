@@ -1,0 +1,15 @@
+{
+  "name": "Wolf by the path",
+  "hint": "Pass the wolf, ring it, and keep the way home clear.",
+  "map": [
+    ".......T...",
+    ".l.....T...",
+    "....T..T...",
+    "Tw.........",
+    ".......T...",
+    "....H..TB..",
+    ".......T...",
+    "T......T..T"
+  ],
+  "solution": "LLUU*LURRDDDRRRRRDDU*"
+}

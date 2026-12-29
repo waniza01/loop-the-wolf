@@ -1,0 +1,17 @@
+{
+  "name": "Before dawn",
+  "hint": "Two lambs, two wolves, and the snow keeps falling.",
+  "map": [
+    ".......T..TT",
+    "..B....T....",
+    ".....w.T....",
+    "T......Tw..H",
+    ".......T....",
+    ".......T....",
+    ".T.....l....",
+    "..l....T....",
+    "..T....T...."
+  ],
+  "snowfall": 80,
+  "solution": "DDDLL*LLLLUUULUUD*DDDRUUUULUU"
+}

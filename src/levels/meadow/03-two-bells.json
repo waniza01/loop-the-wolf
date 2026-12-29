@@ -1,0 +1,15 @@
+{
+  "name": "Two bells",
+  "hint": "Two lambs are lost. One long trail can bring them both.",
+  "map": [
+    ".T...T.....",
+    "...........",
+    "....B......",
+    ".....T..l..",
+    "l....T....T",
+    "....HT.....",
+    ".....T.....",
+    "TT...T....T"
+  ],
+  "solution": "LL*URRRRUURR*DLULLL"
+}

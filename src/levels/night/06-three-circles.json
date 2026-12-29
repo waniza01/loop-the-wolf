@@ -1,0 +1,22 @@
+{
+  "name": "Three circles",
+  "hint": "Three rings in the dark. Only one holds a lamb.",
+  "map": [
+    "..T.........",
+    "T....H.w....",
+    "............",
+    "............",
+    "T.w.......TT",
+    ".........l..",
+    "......l.....",
+    "...B........",
+    "....T......."
+  ],
+  "trails": [
+    [2,4,"RRDDLLUU"],
+    [7,1,"RDDLUU"],
+    [6,6,"RRDDLLUU"]
+  ],
+  "snowfall": 90,
+  "solution": "RDDDDDDLLLUUR*RRRDDLLLLLLUUR*"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Night hunt",
+  "hint": "Even the wolf’s trail will fade, but not soon enough.",
+  "map": [
+    "T....T.T...",
+    "......T....",
+    "........B..",
+    "...H.......",
+    "...........",
+    "T..........",
+    ".l...l.....",
+    "..T...w...."
+  ],
+  "trails": [
+    [6,7,"RRRRUUUUUUULDDDDDDLLLL"]
+  ],
+  "snowfall": 110,
+  "solution": "LLD*RRRRURURRUUD*"
+}

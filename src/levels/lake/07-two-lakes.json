@@ -1,0 +1,15 @@
+{
+  "name": "Two lakes",
+  "hint": "Two lakes, two wolves, and very little snow for a ring.",
+  "map": [
+    "T..........",
+    "..H..w..wl.",
+    "...........",
+    "B..~~.....T",
+    "..~~~~.....",
+    "..~~~~....T",
+    "...~~......",
+    "........T.."
+  ],
+  "solution": "RR*DRUL*RURR*DDLDLLLL*LL"
+}

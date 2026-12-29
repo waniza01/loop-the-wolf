@@ -1,0 +1,17 @@
+{
+  "name": "The night pack",
+  "hint": "Three wolves hunt tonight. Bring everyone home.",
+  "map": [
+    "......T.....",
+    "......T.....",
+    "..H...T.w...",
+    "......T....T",
+    "....T.Tlw.w.",
+    "............",
+    "...........l",
+    "..B...T.....",
+    "T...T.T....."
+  ],
+  "snowfall": 90,
+  "solution": "R*DDDR*RUURDL*DLLLDLLDRRRURRRR*LLLLLLLLDL"
+}

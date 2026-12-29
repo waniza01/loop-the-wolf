@@ -1,0 +1,15 @@
+{
+  "name": "Thin ice",
+  "hint": "Ice holds no footprints. The lamb slides straight on until it touches snow.",
+  "map": [
+    "T......T...",
+    "...B.......",
+    "...~~~....H",
+    "..~~~~~....",
+    "T.~~~~~....",
+    "...~~~.....",
+    "...l......T",
+    "..........T"
+  ],
+  "solution": "L*DDDL*DLUR"
+}
