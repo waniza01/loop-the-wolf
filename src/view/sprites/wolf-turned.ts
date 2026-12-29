@@ -15,7 +15,7 @@ export function drawTurnedWolf(b: Brush, coat: Coat, pose: Pose, trapped: boolea
   const sway = Math.sin(step) * 0.05 * walk;
   const swish = Math.sin(step + 0.8) * 0.32 * walk + Math.sin(seconds * 2.2) * 0.12;
   drawShadow(b, 44, 5);
-  const leg = { width: 6.4, length: 26, stride: 15, foot: coat.low };
+  const leg = { width: 6.4, length: 26, stride: 15, foot: coat.low, forward: front ? 1 : -1 } as const;
   drawLegPair(b, walk, step, { ...leg, apart: 18, top: -30 + rise * 0.5, paint: coat.far, foot: coat.far, start: 2.2 });
   drawLegPair(b, walk, step, { ...leg, apart: 10.5, top: -27 + rise * 0.5, paint: b.linear(0, -6, 0, 28, [0, coat.middle], [1, coat.low]) });
   b.at(0, rise, sway, () => {

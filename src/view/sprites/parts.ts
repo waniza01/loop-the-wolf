@@ -28,14 +28,25 @@ export function drawEye(b: Brush, { x, y, width, height, iris, look, blink }: Ey
 /** The soft shadow under a character. */
 export const drawShadow = (b: Brush, radius: number, x = 6): void => b.glow(b.lit(0, x), 0, radius, b.palette.shade, 0.5, 0.24);
 
-export interface LegPair { apart: number; top: number; width: number; length: number; stride: number; paint: Paint; foot: Paint; start?: number }
+/**
+ * One foot during a step. It lifts and swings forward through the air, then stays down while the body passes over it.
+ * reach goes from -1 (behind the body) to 1 (in front), and lift from 0 (on the snow) to 1.
+ */
+export function footAt(phase: number): { reach: number; lift: number } {
+  return { reach: -Math.cos(phase), lift: Math.max(0, Math.sin(phase)) };
+}
 
-/** Two legs seen from the front or the back. They take turns to lift, and reach a little up and down the path. */
-export function drawLegPair(b: Brush, walk: number, step: number, { apart, top, width, length, stride, paint, foot, start = 0 }: LegPair): void {
+export interface LegPair {
+  apart: number; top: number; width: number; length: number; stride: number; paint: Paint; foot: Paint; start?: number;
+  /** 1 when walking towards us, -1 when walking away. */
+  forward: 1 | -1;
+}
+
+/** Two legs seen from the front or the back. They take turns to lift and step forward. */
+export function drawLegPair(b: Brush, walk: number, step: number, { apart, top, width, length, stride, paint, foot, forward, start = 0 }: LegPair): void {
   for (const side of [-1, 1]) {
-    const angle = step + start + (side > 0 ? Math.PI : 0);
-    const lift = Math.max(0, Math.sin(angle)) * stride * walk;
-    b.at(side * apart, top + Math.cos(angle) * stride * 0.3 * walk - lift, 0, () => {
+    const { reach, lift } = footAt(step + start + (side > 0 ? Math.PI : 0));
+    b.at(side * apart, top + (reach * forward * 0.35 - lift) * stride * walk, 0, () => {
       b.shape(paint, new Path2D(`M${-width}-6C${-width * 1.15} ${length * 0.5} ${-width * 0.8} ${length * 0.8} ${-width * 0.75} ${length}H${width * 0.75}C${width * 0.8} ${length * 0.8} ${width * 1.15} ${length * 0.5} ${width}-6Z`));
       b.oval(foot, 0, length, width * 1.12, width * 0.72);
     });

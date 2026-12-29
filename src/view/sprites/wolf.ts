@@ -1,6 +1,6 @@
 import type { Brush } from '../brush';
 import type { Pose } from '../puppet';
-import { drawShadow } from './parts';
+import { drawShadow, footAt } from './parts';
 import { coatFor, drawDizzyStars, drawWolfEye, type Coat } from './wolf-coat';
 import { drawTurnedWolf } from './wolf-turned';
 
@@ -20,7 +20,8 @@ export function drawWolf(b: Brush, pose: Pose, trapped: boolean): void {
     drawLeg(b, coat, pose, { x: 27, offset: 3.1, back: false, far: true });
     b.at(0, rise, pitch, () => {
       b.at(-40, -47, -0.62 * (1 - walk) + 0.16 * walk + Math.sin(step - 0.8) * 0.2 * walk + Math.sin(seconds * 2) * 0.07, () => drawTail(b, coat));
-      const stretch = Math.sin(step + 0.6) * walk;
+      // Longest when the front paws reach forward and the back paws push.
+      const stretch = Math.cos(step - 0.2) * walk;
       b.at(0, 0, 0, () => drawBody(b, coat), 1 + stretch * 0.055 - pose.bounce * 0.6, 1 - stretch * 0.04 + pose.bounce);
       drawLeg(b, coat, pose, { x: -29, offset: 0, back: true, far: false });
       drawLeg(b, coat, pose, { x: 20, offset: 2.4, back: false, far: false });
@@ -33,10 +34,12 @@ export function drawWolf(b: Brush, pose: Pose, trapped: boolean): void {
 interface Leg { x: number; offset: number; back: boolean; far: boolean }
 
 function drawLeg(b: Brush, coat: Coat, { walk, step }: Pose, { x, offset, back, far }: Leg): void {
-  b.at(x, -35, (Math.sin(step + offset) * 0.82 + (back ? 0.05 : -0.05)) * walk, () => {
+  const { reach, lift } = footAt(step + offset);
+  b.at(x, -35, (-reach * 0.82 + (back ? 0.05 : -0.05)) * walk, () => {
     const fur = far ? coat.far : b.linear(-8, -8, 8, 20, [0, coat.middle], [1, coat.low]);
     b.shape(fur, 'M-9.5-9C-12 5-8 13-4 19H5C10 10 11-1 9.5-9Z');
-    b.at(0.5, 16, Math.max(0, Math.sin(step + offset + 1.5)) * 1.05 * walk, () => {
+    // The knee folds while the paw swings forward.
+    b.at(0.5, 16, lift * 1.05 * walk, () => {
       b.shape(fur, 'M-4.8-3C-4.6 8-3.6 12-3.6 16C-3.6 20.4 9.6 20.6 9.4 16.4C8.4 13 4.6 12.6 4.2 8L4.8-3Z');
       if (!far) b.shape('rgba(230,217,242,.35)', 'M-3.4 14C-3.4 20 9 20 9 16.6C6 14.6 0 14-3.4 14Z');
     });

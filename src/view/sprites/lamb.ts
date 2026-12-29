@@ -1,6 +1,6 @@
 import type { Brush } from '../brush';
 import type { Pose } from '../puppet';
-import { drawEye, drawLegPair, drawShadow, fluff } from './parts';
+import { drawEye, drawLegPair, drawShadow, fluff, footAt } from './parts';
 
 const BODY = fluff(-1, -35, 28, 19, 11);
 /** The body seen from the front or the back: rounder and shorter. */
@@ -12,8 +12,10 @@ const CURLS = [
   'M-20-42c2-7 12-6 11 1c-1 4-6 4-6 0', 'M-4-47c2-7 12-6 11 1c-1 4-6 4-6 0',
   'M-13-28c2-6 11-5 10 1c-1 4-6 3-5 0', 'M5-31c2-6 11-5 10 1c-1 4-6 3-5 0',
 ];
+/** All feet push off together at the bottom of the hop. The back legs start a little earlier than the front legs. */
+const PUSH = Math.PI * 1.5;
 /** Place, point in the leg cycle, and whether the leg is on the far side. */
-const LEGS = [[-13, 1.6, true], [18, 3.8, true], [-21, 0, false], [10, 2.4, false]] as const;
+const LEGS = [[-13, PUSH + 0.9, true], [18, PUSH - 0.9, true], [-21, PUSH + 0.5, false], [10, PUSH - 0.5, false]] as const;
 
 export function drawLamb(b: Brush, pose: Pose): void {
   if (pose.view === 'side') drawFromSide(b, pose);
@@ -25,7 +27,8 @@ function drawFromSide(b: Brush, pose: Pose): void {
   const hop = Math.abs(Math.sin(step)) * 12 * walk;
   drawShadow(b, 40 - hop * 0.8, 4);
   for (const [x, offset, far] of LEGS) {
-    b.at(x, -20 - hop * 0.55, Math.sin(step * 2 + offset) * 0.6 * walk, () => {
+    const { reach, lift } = footAt(step * 2 + offset);
+    b.at(x, -20 - hop * 0.55 - lift * 4 * walk, -reach * 0.62 * walk, () => {
       b.shape(far ? '#4c2b46' : b.linear(-4, 0, 4, 18, [0, '#90637a'], [1, '#53304c']), 'M-4.4-4H4.4L3.8 13H-3.8Z');
       b.shape('#301a30', 'M-4.2 12H4.2L5 19C2 20.4-2 20.4-5 19Z');
     });
@@ -43,7 +46,7 @@ function drawTurned(b: Brush, pose: Pose): void {
   const front = view === 'front';
   const hop = Math.abs(Math.sin(step)) * 11 * walk;
   drawShadow(b, 34 - hop * 0.6, 4);
-  const leg = { width: 4.6, length: 15, stride: 11, foot: '#301a30' };
+  const leg = { width: 4.6, length: 15, stride: 11, foot: '#301a30', forward: front ? 1 : -1 } as const;
   drawLegPair(b, walk, step * 2, { ...leg, apart: 13, top: -21 - hop * 0.6, paint: '#4c2b46', start: Math.PI / 2 });
   drawLegPair(b, walk, step * 2, { ...leg, apart: 8, top: -17 - hop * 0.6, paint: b.linear(-4, 0, 4, 16, [0, '#90637a'], [1, '#53304c']) });
   b.at(0, -hop, Math.sin(step) * 0.05 * walk, () => {

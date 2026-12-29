@@ -1,6 +1,6 @@
 import type { Brush } from '../brush';
 import type { Pose, View } from '../puppet';
-import { drawEye, drawLegPair, drawShadow } from './parts';
+import { drawEye, drawLegPair, drawShadow, footAt } from './parts';
 
 const CLOAK = 'M-10-70C-28-60-36-30-38-12C-39-5-31-2-24-6C-18-1-10-1-4-5C4 0 12 0 18-5C25-1 36-4 38-12C36-30 28-60 10-70Z';
 const HOOD = 'M-31 4C-33-23-14-35 4-34C25-33 34-14 32 5C31 21 18 29 2 29C-16 29-30 21-31 4Z';
@@ -15,7 +15,7 @@ export function drawShepherd(b: Brush, pose: Pose): void {
   drawShadow(b, 42 - pose.lift * 0.12);
   b.at(0, -pose.lift, wind * 0.07, () => {
     if (side) drawBoots(b, walk, step);
-    else drawLegPair(b, walk, step, { apart: 11, top: -14, width: 8.5, length: 12, stride: 12, paint: '#7a3b30', foot: b.linear(-8, 6, 8, 16, [0, '#a85a3a'], [1, '#5d2a2a']) });
+    else drawLegPair(b, walk, step, { apart: 11, top: -14, width: 8.5, length: 12, stride: 12, forward: view === 'front' ? 1 : -1, paint: '#7a3b30', foot: b.linear(-8, 6, 8, 16, [0, '#a85a3a'], [1, '#5d2a2a']) });
     b.at(0, -bob, 0, () => {
       if (side) drawScarfTail(b, drag, seconds);
       const hands = handsAt(pose);
@@ -32,10 +32,10 @@ export function drawShepherd(b: Brush, pose: Pose): void {
 
 function drawBoots(b: Brush, walk: number, step: number): void {
   for (const far of [true, false]) {
-    const angle = step + (far ? Math.PI : 0);
-    const x = Math.cos(angle) * 13 * walk + (far ? 8 : -8) * (1 - walk * 0.6);
-    const y = -Math.max(0, Math.sin(angle)) * 11 * walk;
-    b.at(x, y, -Math.sin(angle) * 0.42 * walk, () => {
+    const { reach, lift } = footAt(step + (far ? Math.PI : 0));
+    const x = reach * 16 * walk + (far ? 8 : -8) * (1 - walk);
+    // The toes point down when the foot leaves the snow, and up just before it lands.
+    b.at(x, -lift * 11 * walk, -reach * 0.4 * Math.min(1, lift * 2) * walk, () => {
       const leather = far ? '#5d2a2a' : b.linear(-8, -18, 10, 0, [0, '#b8643e'], [1, '#6d2f2a']);
       b.shape(leather, 'M-9-18C-8-21 6-21 7-17L8-9C16-8 19-3 17 0C8 2-4 2-10 0C-12-6-10-12-9-18Z');
       if (!far) b.line('rgba(255,220,180,.5)', 2, 'M-5-15C-6-10-6-7-5-5');
@@ -115,7 +115,8 @@ function drawArm(b: Brush, x: number, y: number): void {
 
 /** The empty hand swings with the steps. */
 function drawFreeArm(b: Brush, x: number, { walk, step, view }: Pose): void {
-  const swing = Math.sin(step) * walk;
+  // Arms swing against the near leg.
+  const swing = -footAt(step).reach * walk;
   if (view === 'side') drawArm(b, x + swing * 13, -33 - Math.abs(swing) * 3);
   else drawArm(b, x, -33 + swing * 4);
 }
