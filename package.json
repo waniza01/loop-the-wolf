@@ -1,0 +1,31 @@
+{
+  "name": "loop-the-wolf",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "levels": "tsx tools/make-levels.ts",
+    "difficulty": "tsx tools/check-difficulty.ts",
+    "pictures": "tsx tools/make-pictures.ts"
+  },
+  "dependencies": {
+    "@fontsource/grandstander": "^6.0.1",
+    "@fontsource/nunito": "^6.0.1",
+    "phaser": "^4.3.0"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "@types/node": "^20.19.43",
+    "sharp": "^0.35.6",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8",
+    "vitest": "^4.1.12",
+    "wawoff2": "^2.0.1"
+  },
+  "description": "A snow puzzle game where your footprints are the only road"
+}
