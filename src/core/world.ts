@@ -1,7 +1,7 @@
 import { SHEPHERD } from '../config/rules';
 import { ACTORS, type Actor, type Move } from './actors';
 import { parseCommands, type Command } from './commands';
-import { RIGHT, type Dir } from './direction';
+import { LEFT, RIGHT, type Dir } from './direction';
 import { Board, type LevelData } from './level';
 import { Trail } from './trail';
 
@@ -40,7 +40,7 @@ export class World {
     const actors = board.animals.map(({ kind, cell }): Actor => ({
       kind, cell, heading: RIGHT, cooldown: ACTORS[kind].ticksPerStep, waited: 0, awake: false, home: false, move: null,
     }));
-    return new World(board, trail, { cell: board.start, heading: RIGHT, busy: 0, move: null }, actors);
+    return new World(board, trail, { cell: board.start, heading: firstLook(board), busy: 0, move: null }, actors);
   }
 
   clone(): World {
@@ -142,4 +142,11 @@ export class World {
     this.lossReason = reason;
     this.onEvent?.(status);
   }
+}
+
+/** At the start, the shepherd looks towards the nearest lamb. */
+function firstLook(board: Board): Dir {
+  const lambs = board.animals.filter((animal) => animal.kind === 'lamb').map((animal) => animal.cell);
+  const nearest = lambs.sort((a, b) => board.distance(a, board.start) - board.distance(b, board.start))[0];
+  return nearest !== undefined && board.column(nearest) < board.column(board.start) ? LEFT : RIGHT;
 }

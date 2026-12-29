@@ -116,7 +116,9 @@ export class BoardPainter {
     });
     world.actors.forEach((actor, i) => {
       if (actor.home && !isMoving(actor, now)) return;
-      const puppet = puppetFor(i + 1, actor, STRIDE[actor.kind]);
+      // Animals look where they last went. Before their first step, they watch the shepherd.
+      const heading = actor.move ? lookAt(world, actor.move.from, actor.cell) : lookAt(world, actor.cell, world.shepherd.cell);
+      const puppet = puppetFor(i + 1, { ...actor, heading }, STRIDE[actor.kind]);
       stand(puppet.x, puppet.y + 0.01, () => {
         if (actor.kind === 'lamb') drawLamb(b, puppet);
         else drawWolf(b, puppet, world.ringOf(actor) !== null);
@@ -154,6 +156,9 @@ function targetOf({ board }: World, { cell, heading, move }: Mover, now: number)
   const [fromX, fromY] = [board.column(move.from), board.row(move.from)];
   return { x: fromX + (x - fromX) * part, y: fromY + (y - fromY) * part, lift: move.leap ? Math.sin(part * Math.PI) * HOP_HEIGHT : 0, heading: headingOf(x - fromX, y - fromY) };
 }
+
+const lookAt = ({ board }: World, from: number, to: number): Dir =>
+  headingOf(board.column(to) - board.column(from), board.row(to) - board.row(from));
 
 const headingOf = (dx: number, dy: number): Dir =>
   Math.abs(dx) >= Math.abs(dy) ? (dx < 0 ? LEFT : RIGHT) : dy < 0 ? UP : DOWN;
